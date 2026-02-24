@@ -1,0 +1,12 @@
+# Development Prompts Used
+
+A record of key prompts used during development of this project.
+
+---
+
+| # | Tool | Prompt | Purpose |
+|---|------|--------|---------|
+| 1 | Windsurf (SWE-1.5) | Set up Drizzle ORM with Neon PostgreSQL. Define a `urls` table and `checkHistory` table in `src/db/schema.ts`. Create the db client in `src/db/index.ts` using `@neondatabase/serverless`. Use `.env` for `DATABASE_URL`. Then scaffold all Next.js server actions for: adding a URL, triggering a check (fetch page → strip with cheerio → diff with jsdiff → summarize via OpenRouter `openrouter/auto` → save to DB), and fetching check history per URL (last 5). Handle loading and error states. Use professional folder structure and break large components into smaller ones. Add shadcn components via CLI only. | Full backend foundation — schema, DB client, and all server actions |
+| 2 | Windsurf (SWE-1.5) | Implement cookie-based user identity. On first visit, auto-generate a secure, permanent UUID cookie to identify the user — no login required. Scope all URL and history queries to this cookie ID. Update the home page to mention that tracked links are private and user-specific. | Anonymous but persistent per-user data isolation |
+| 3 | Windsurf (SWE-1.5) | Add a centralized logger utility (`src/lib/logger.ts`) that wraps `console.error/warn/info` for server-side logging and returns clean, user-friendly error messages to the frontend. Apply it across all server actions and API routes. Also audit all components — remove unused imports, ensure external package imports come first, then internal imports separated by a blank line, and split any component over ~150 lines into smaller focused components. | Error handling, code quality, and import hygiene |
+| 4 | Windsurf (SWE-1.5) | Create the following files in the project root: `README.md` with setup steps, tech stack, what's done and what's not. `AI_NOTES.md` with what was AI-generated vs manually verified. `ABOUTME.md` with placeholder fields for name, email, GitHub, LinkedIn, and resume. `PROMPTS_USED.md` with a table of prompts used. `.env.example` with `DATABASE_URL`, `OPENROUTER_API_KEY`, and `NEXT_PUBLIC_APP_URL` with inline comments. | Project documentation required for submission |
